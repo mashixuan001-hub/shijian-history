@@ -1,0 +1,5 @@
+target/
+files/
+*.log
+.idea/
+.vscode/

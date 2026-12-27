@@ -1,0 +1,23 @@
+# ---- Node / 前端 ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+
+# ---- Java / 后端 ----
+backend/target/
+*.class
+*.jar
+!*.jar.original
+
+# ---- 运行时产物 ----
+backend/files/
+files/
+*.log
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

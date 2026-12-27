@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://YOUR_BACKEND.onrender.com/api/$1" },
+    { "source": "/files/(.*)", "destination": "https://YOUR_BACKEND.onrender.com/files/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

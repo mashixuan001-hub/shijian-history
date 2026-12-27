@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8100}
+
+spring:
+  application:
+    name: history-evidence
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 本地默认走 localhost；云端部署时用 DB_URL 环境变量整段覆盖（可带 sslMode 等参数）
+    url: ${DB_URL:jdbc:mysql://localhost:3306/history_evidence?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 30MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: null
+
+# 业务自定义配置
+app:
+  jwt:
+    secret: ${JWT_SECRET:history-evidence-secret-key-2026-0909}
+    expire-hours: 72
+  upload-dir: ${UPLOAD_DIR:./files}
+  # 区块链模式: mock=本地模拟链(演示)  ganache=真实Ganache私有链
+  blockchain:
+    mode: ${BLOCKCHAIN_MODE:mock}
+    rpc-url: ${BLOCKCHAIN_RPC_URL:http://127.0.0.1:7545}
+    contract-address: ${BLOCKCHAIN_CONTRACT_ADDRESS:}
